@@ -252,7 +252,7 @@ class Property implements PropertyInterface {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function sanitize(&$value, array $params = array()) {
+	public function sanitize($object, &$value, array $params = array()) {
 		$sanitizers = (array) $this->sanitizers;
 		foreach ($sanitizers as $sanitizer) {
 			if (is_callable($sanitizer)) {
