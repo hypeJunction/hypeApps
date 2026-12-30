@@ -264,7 +264,7 @@ class Property implements PropertyInterface {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function validate($value, array $params = array()) {
+	public function validate($object, $value, array $params = array()) {
 
 		$result = new \stdClass();
 		$result->valid = true;
