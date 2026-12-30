@@ -54,7 +54,7 @@ class IconFactory {
 		$coords = \elgg_extract('coords', $options, false);
 		$dir = $this->getIconDirectory($entity, \elgg_extract('icon_filestore_prefix', $options));
 
-		$entity->icon_mimetype = (new \ElggFile)->detectMimeType($source, $entity->mimetype ?: 'image/jpeg');
+		$entity->icon_mimetype = (is_file($source) ? mime_content_type($source) : false) ?: ($entity->mimetype ?: 'image/jpeg');
 		$entity->icon_directory = $dir;
 
 		// reset
@@ -260,7 +260,6 @@ class IconFactory {
 		$file = new \ElggFile();
 		$file->owner_guid = $owner_guid;
 		$file->setFilename("{$dir}/{$filename}");
-		$file->mimetype = $file->detectMimeType();
 
 		return $file;
 	}
