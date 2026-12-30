@@ -144,28 +144,5 @@ class Upload {
 	 */
 	public function parseSimpleType() {
 		return _elgg_services()->mimetype->getSimpleType($this->detectMimeType());
-
-		// phpcs:ignore -- legacy fallback retained below for non-core environments
-
-		$mime_type = $this->detectMimeType();
-		switch ($mime_type) {
-			case 'application/msword':
-			case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
-			case 'application/pdf':
-				return 'document';
-			case 'application/ogg':
-				return 'audio';
-		}
-
-		if (preg_match('~^(audio|image|video)/~', $mime_type, $m)) {
-			return $m[1];
-		}
-
-		if (strpos($mime_type, 'text/') === 0 || strpos($mime_type, 'opendocument') !== false) {
-			return 'document';
-		}
-
-		// unrecognized MIME
-		return 'general';
 	}
 }
